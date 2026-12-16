@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Flipkart Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-bg p-4">
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="min-h-[85vh] flex flex-col justify-center items-center">
+    <div class="admin-glass p-6 w-full max-w-sm text-center shadow-2xl">
+      <div class="w-16 h-16 bg-gradient-to-tr from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+        <i class="fa-solid fa-lock text-2xl"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-1">Admin Login</h2>
+      <p class="text-xs text-gray-300 mb-4">Password: admin123</p>
+      <input id="adminPass" type="password" placeholder="Enter password" class="w-full bg-black/30 border border-white/20 rounded-xl px-4 py-3 text-white text-sm outline-none mb-3">
+      <p id="loginErr" class="text-red-300 text-xs mb-3 hidden">Wrong password</p>
+      <button onclick="adminLogin()" class="w-full bg-gradient-to-r from-indigo-500 to-pink-500 py-3 rounded-xl font-bold shadow-lg">Login</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashBox" class="hidden max-w-3xl mx-auto">
+    <div class="admin-glass p-4 mb-4 flex justify-between items-center shadow-lg">
+      <div>
+        <p class="text-xs text-gray-200"><i class="fa-solid fa-user-tie mr-1"></i> Admin</p>
+        <h1 class="text-xl font-extrabold">Dashboard</h1>
+      </div>
+      <div class="flex space-x-2">
+        <a href="/" class="bg-white/20 px-3 py-1.5 rounded-lg text-xs font-semibold">View Site</a>
+        <button onclick="adminLogout()" class="bg-red-500/80 px-3 py-1.5 rounded-lg text-xs font-semibold">Logout</button>
+      </div>
+    </div>
+
+    <!-- Analytics -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+      <div class="admin-glass p-4 text-center">
+        <p class="text-xs text-gray-300">Today's Earning</p>
+        <p id="todayRev" class="text-2xl font-black text-yellow-300">₹0</p>
+        <p id="todayOrd" class="text-xs text-gray-300">0 orders</p>
+      </div>
+      <div class="admin-glass p-4 text-center">
+        <p class="text-xs text-gray-300">Yesterday</p>
+        <p id="yestRev" class="text-2xl font-black text-teal-300">₹0</p>
+        <p id="yestOrd" class="text-xs text-gray-300">0 orders</p>
+      </div>
+      <div class="admin-glass p-4 text-center">
+        <p class="text-xs text-gray-300">Lifetime Earning</p>
+        <p id="lifeRev" class="text-2xl font-black text-pink-300">₹0</p>
+        <p id="lifeOrd" class="text-xs text-gray-300">0 orders</p>
+      </div>
+      <div class="admin-glass p-4 text-center">
+        <p class="text-xs text-gray-300">Total Products</p>
+        <p id="prodCount" class="text-2xl font-black">0</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="grid grid-cols-4 gap-2 mb-4 text-[11px] font-bold">
+      <button onclick="showAdminTab('orders')" id="atab-orders" class="bg-emerald-600 py-2.5 rounded-xl">Orders</button>
+      <button onclick="showAdminTab('products')" id="atab-products" class="bg-indigo-500 py-2.5 rounded-xl">Products</button>
+      <button onclick="showAdminTab('banners')" id="atab-banners" class="bg-pink-500 py-2.5 rounded-xl">Posters & Grab</button>
+      <button onclick="showAdminTab('settings')" id="atab-settings" class="bg-amber-500 py-2.5 rounded-xl">Payment/API</button>
+    </div>
+
+    <div id="atab-orders" class="admin-glass p-4 rounded-2xl"></div>
+
+    <div id="atab-products" class="admin-glass p-4 rounded-2xl hidden">
+      <h3 class="font-bold mb-2">Add Product</h3>
+      <div class="space-y-2 text-xs">
+        <input id="npTitle" placeholder="Title" class="w-full bg-black/30 border border-white/20 rounded-lg p-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="npPrice" type="number" placeholder="Price ₹" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+          <input id="npOrig" type="number" placeholder="Original Price ₹" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="npWow" type="number" placeholder="WOW Price ₹" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+          <input id="npCat" placeholder="Category (Mobiles, Beauty...)" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+        </div>
+        <input id="npImg" placeholder="Main Image URL" class="w-full bg-black/30 border border-white/20 rounded-lg p-2.5">
+        <input id="npExtra" placeholder="Extra Images URLs (comma separated, 4+)" class="w-full bg-black/30 border border-white/20 rounded-lg p-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="npWarranty" placeholder="Warranty (No warranty / 12 Months)" value="No warranty" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+          <input id="npSeller" placeholder="Seller" value="MAGIFT" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="npRating" type="number" step="0.1" placeholder="Rating" value="4.2" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+          <input id="npTag" placeholder="Tag (Assured / Value 365)" value="SUPER DEALS" class="bg-black/30 border border-white/20 rounded-lg p-2.5">
+        </div>
+        <input id="npDesc" placeholder="Description" class="w-full bg-black/30 border border-white/20 rounded-lg p-2.5">
+        <button onclick="addProduct()" class="w-full bg-emerald-500 py-2.5 rounded-xl font-bold">Save Product</button>
+      </div>
+      <div id="adminProductList" class="mt-4 space-y-2"></div>
+    </div>
+
+    <div id="atab-banners" class="admin-glass p-4 rounded-2xl hidden space-y-4">
+      <div>
+        <h3 class="font-bold mb-2">Add Auto-Scroll Poster</h3>
+        <div class="space-y-2 text-xs">
+          <input id="nbTitle" placeholder="Headline" class="w-full bg-black/30 rounded-lg p-2">
+          <input id="nbSub" placeholder="Subtitle" class="w-full bg-black/30 rounded-lg p-2">
+          <input id="nbBadge" placeholder="Badge" value="SALE" class="w-full bg-black/30 rounded-lg p-2">
+          <input id="nbImg" placeholder="Image URL" class="w-full bg-black/30 rounded-lg p-2">
+          <button onclick="addBanner()" class="w-full bg-pink-500 py-2 rounded-lg font-bold">+ Add Poster</button>
+        </div>
+        <div id="adminBannerList" class="mt-2 space-y-1"></div>
+      </div>
+      <div>
+        <h3 class="font-bold mb-2">Grab or Gone Cards (4)</h3>
+        <div id="grabEditBox" class="space-y-2"></div>
+        <button onclick="saveGrabCards()" class="w-full bg-yellow-400 text-gray-900 py-2.5 rounded-xl font-extrabold text-xs mt-2">Save Grab Cards</button>
+      </div>
+    </div>
+
+    <div id="atab-settings" class="admin-glass p-4 rounded-2xl hidden space-y-3 text-xs">
+      <h3 class="font-bold">UPI & Zyndx.site API Settings</h3>
+      <input id="sUpi" placeholder="UPI ID" class="w-full bg-black/30 rounded-lg p-2.5">
+      <input id="sMerchant" placeholder="Merchant Name" class="w-full bg-black/30 rounded-lg p-2.5">
+      <input id="sZyndxUrl" placeholder="Zyndx API URL" class="w-full bg-black/30 rounded-lg p-2.5">
+      <input id="sZyndxKey" placeholder="Zyndx API Key" class="w-full bg-black/30 rounded-lg p-2.5">
+      <button onclick="saveSettings()" class="w-full bg-amber-500 text-gray-900 py-2.5 rounded-xl font-extrabold">Save Settings</button>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
