@@ -1,0 +1,16 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.top-sky-bg { background: linear-gradient(180deg, #8fd3ff 0%, #d8f0ff 65%, #fff 100%); }
+.grab-red-bg { background: linear-gradient(135deg, #d31027 0%, #ea384d 100%); }
+.wow-blue { background: linear-gradient(90deg, #0d47a1 0%, #1976d2 100%); }
+.carousel-slide { transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bottom-pill-nav {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+.admin-bg { background: linear-gradient(135deg, #240b5c 0%, #6b1d8f 50%, #b82d7a 100%); min-height: 100vh; color: #fff; }
+.admin-glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; }
