@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flipkart Clone - Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="max-w-md mx-auto bg-white min-h-screen relative shadow-2xl pb-24">
+
+  <!-- ========== HOME VIEW ========== -->
+  <div id="view-home">
+    <div class="top-sky-bg pt-3 pb-2 px-3 sticky top-0 z-40">
+      <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+        <button class="bg-[#ffe11b] rounded-xl py-2 px-3 flex flex-col items-center justify-center shadow-sm border border-yellow-400">
+          <div class="flex items-center space-x-1">
+            <span class="bg-[#2874f0] text-white font-black italic text-sm px-1.5 py-0.5 rounded">f</span>
+            <span class="font-extrabold italic text-gray-900 text-sm">Flipkart</span>
+          </div>
+        </button>
+        <button onclick="showTravelUnavailable()" class="bg-white rounded-xl py-2 px-3 flex flex-col items-center justify-center shadow-sm border border-gray-100 active:scale-95">
+          <i class="fa-solid fa-plane text-orange-500 text-base mb-0.5"></i>
+          <span class="font-bold italic text-gray-800 text-xs">Travel</span>
+        </button>
+      </div>
+
+      <div onclick="openAddressModal()" class="flex items-center space-x-1.5 text-xs mb-2.5 cursor-pointer px-0.5">
+        <i class="fa-solid fa-location-dot text-gray-800"></i>
+        <span id="homeLocationLabel" class="font-semibold text-gray-900 truncate max-w-[190px]">Select delivery location</span>
+        <span class="text-[#2874f0] font-medium shrink-0">Select ›</span>
+      </div>
+
+      <div class="bg-white rounded-xl border-2 border-[#2874f0]/60 flex items-center px-3 py-2 shadow-sm">
+        <i class="fa-solid fa-magnifying-glass text-[#2874f0] text-base mr-2.5"></i>
+        <input type="text" id="globalSearch" oninput="renderProducts()" placeholder="Search for Products" class="w-full outline-none text-sm text-gray-700 placeholder-gray-500 bg-transparent">
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-gray-400"><i class="fa-solid fa-circle-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="bg-white border-b border-gray-200 sticky top-[136px] z-30">
+      <div id="categoryBar" class="flex space-x-5 px-4 overflow-x-auto no-scrollbar text-xs font-medium text-gray-600 pt-2"></div>
+    </div>
+
+    <div class="pb-6">
+      <!-- Carousel -->
+      <div class="px-3 pt-3">
+        <div class="relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-44">
+          <div id="carouselTrack" class="flex h-full carousel-slide"></div>
+          <div id="carouselDots" class="absolute bottom-2 left-0 right-0 flex justify-center space-x-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Service icons -->
+      <div class="mt-4 px-3">
+        <div id="serviceIconsRow" class="flex space-x-4 overflow-x-auto no-scrollbar py-1"></div>
+      </div>
+
+      <!-- Grab or Gone -->
+      <div class="px-3 mt-4">
+        <div class="grab-red-bg rounded-2xl p-3.5 shadow-md text-white">
+          <div class="flex justify-between items-center mb-3">
+            <h2 class="text-lg font-extrabold tracking-tight">Grab or gone</h2>
+            <span class="text-yellow-300 text-[10px] font-semibold">Tap card → category</span>
+          </div>
+          <div id="grabOrGoneGrid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Value 365 -->
+      <div class="px-3 mt-5">
+        <div class="grab-red-bg rounded-2xl pt-3 pb-3 px-3 shadow-md text-white">
+          <h2 class="text-lg font-extrabold mb-2.5">Value 365</h2>
+          <div id="value365Grid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- GRWM Sale -->
+      <div class="px-3 mt-5">
+        <h2 class="text-base font-extrabold text-gray-900 mb-2.5">GRWM GRWM Sale</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <div onclick="filterByCategory('Electronics')" class="rounded-xl overflow-hidden bg-gray-100 shadow-sm border border-gray-200 cursor-pointer">
+            <div class="h-24 bg-gradient-to-br from-red-500 to-pink-600 p-2 flex flex-col justify-between text-white">
+              <span class="text-[9px] bg-black/30 px-1.5 py-0.5 rounded self-end">AD</span>
+              <div class="text-xs font-black">MIVI Audio</div>
+              <div class="bg-red-700 text-[10px] font-bold text-center py-0.5 rounded">Up to 86% Off</div>
+            </div>
+            <p class="text-[11px] font-medium text-gray-800 p-1.5 truncate">Lowest price ever</p>
+          </div>
+          <div onclick="filterByCategory('Beauty')" class="rounded-xl overflow-hidden bg-gray-100 shadow-sm border border-gray-200 cursor-pointer">
+            <div class="h-24 bg-gradient-to-br from-emerald-800 to-green-950 p-2 flex flex-col justify-between text-white">
+              <span class="text-[9px] bg-black/30 px-1.5 py-0.5 rounded self-end">AD</span>
+              <div class="text-xs font-black">DENVER</div>
+              <div class="bg-red-700 text-[10px] font-bold text-center py-0.5 rounded">Up to 50% Off</div>
+            </div>
+            <p class="text-[11px] font-medium text-gray-800 p-1.5 truncate">Lasting perfumes</p>
+          </div>
+          <div onclick="filterByCategory('Mobiles')" class="rounded-xl overflow-hidden bg-gray-100 shadow-sm border border-gray-200 cursor-pointer">
+            <div class="h-24 bg-gradient-to-br from-orange-300 to-pink-400 p-2 flex flex-col justify-between text-white">
+              <span class="text-[9px] bg-green-600 px-1.5 py-0.5 rounded self-start font-bold">CAPLIC</span>
+              <div class="bg-red-700 text-[10px] font-bold text-center py-0.5 rounded">Spl. price ₹267</div>
+            </div>
+            <p class="text-[11px] font-medium text-gray-800 p-1.5 truncate">Biggest price drop</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main products -->
+      <div class="px-3 mt-6">
+        <div class="flex justify-between items-center mb-3">
+          <h2 id="productSectionTitle" class="text-base font-extrabold text-gray-900">More products for you</h2>
+          <span id="activeFilterBadge" onclick="filterByCategory('All')" class="text-xs text-blue-600 font-semibold hidden bg-blue-50 px-2 py-0.5 rounded-full cursor-pointer"></span>
+        </div>
+        <div id="mainProductsGrid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ACCOUNT VIEW ========== -->
+  <div id="view-account" class="hidden bg-white min-h-screen pb-24">
+    <div class="p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h1 class="text-xl font-extrabold text-gray-900">Hey, <span id="accountName">Guest</span></h1>
+        <button onclick="showHelpModal()" class="border border-gray-300 rounded-xl px-3.5 py-1.5 flex items-center space-x-1.5 text-xs font-bold text-gray-800 shadow-sm">
+          <i class="fa-solid fa-headset text-sm"></i><span>Help</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl border border-blue-100 overflow-hidden mb-4 shadow-sm">
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-3 flex justify-between items-center">
+          <span class="font-bold text-xs text-gray-800">Your SuperCoin balance</span>
+          <span class="bg-white border border-amber-300 rounded-full px-2.5 py-0.5 flex items-center space-x-1 text-xs font-extrabold">
+            <i class="fa-solid fa-bolt text-amber-500"></i><span>0</span>
+          </span>
+        </div>
+        <div class="bg-white px-4 py-3 flex justify-between items-center text-xs text-gray-700">
+          <span>Extra SuperCoins and Netflix with <b class="text-indigo-700 italic">✧ Plus Silver</b></span>
+          <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <button onclick="openMyOrders()" class="border border-gray-200 rounded-2xl py-4 px-3 flex items-center justify-center space-x-2.5 shadow-sm">
+          <i class="fa-solid fa-box-open text-blue-600 text-lg"></i>
+          <span class="font-bold text-sm text-gray-900">My Orders</span>
+        </button>
+        <button onclick="openWishlist()" class="border border-gray-200 rounded-2xl py-4 px-3 flex items-center justify-center space-x-2.5 shadow-sm">
+          <i class="fa-regular fa-heart text-blue-600 text-lg"></i>
+          <span class="font-bold text-sm text-gray-900">Wishlist</span>
+        </button>
+      </div>
+
+      <h2 class="font-extrabold text-base text-gray-900 mb-3">Finance Options</h2>
+      <div class="space-y-4 mb-6">
+        <div onclick="showInfoModal('Instant Loan upto ₹15,00,000','100% digital loan service')" class="flex items-center justify-between cursor-pointer">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+              <p class="font-bold text-sm text-gray-900">Instant Loan upto ₹15,00,000</p>
+              <p class="text-xs text-gray-500">100% digital</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+        </div>
+
+        <div onclick="showInfoModal('3% Cashback on UPI','Lifetime free Axis Bank SuperMoney RuPay Card')" class="flex items-center justify-between cursor-pointer">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="min-w-0 pr-2">
+              <p class="font-bold text-sm text-gray-900 truncate">3% Cashback on UPI with superCard P...</p>
+              <p class="text-xs text-gray-500 truncate">Lifetime free | Axis Bank SuperMoney RuPay Card</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400 text-xs shrink-0"></i>
+        </div>
+
+        <div onclick="showInfoModal('Flipkart EMI','Up to ₹2 Lakh Credit | ₹1,000 Discount*')" class="flex items-center justify-between cursor-pointer">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">₹</div>
+            <div>
+              <p class="font-bold text-sm text-gray-900">Flipkart EMI</p>
+              <p class="text-xs text-gray-500">Up to ₹2 Lakh Credit | ₹1,000 Discount*</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+        </div>
+
+        <div onclick="showInfoModal('Flipkart Pay Later','Pre-Qualified | Up to ₹1 Lakh Limit')" class="flex items-center justify-between cursor-pointer">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div>
+              <p class="font-bold text-sm text-gray-900">Flipkart Pay Later – Pre-Qualified</p>
+              <p class="text-xs text-gray-500">₹1000 OFF* | 0 extra fees* | Up to ₹1 Lakh Limit</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+        </div>
+      </div>
+
+      <h2 class="font-extrabold text-base text-gray-900 mb-3">Recently Viewed Stores</h2>
+      <div id="recentlyViewedRow" class="flex space-x-3 overflow-x-auto no-scrollbar pb-2"></div>
+    </div>
+  </div>
+
+  <!-- ========== PDP VIEW ========== -->
+  <div id="view-pdp" class="hidden bg-white min-h-screen">
+    <div class="top-sky-bg px-3 py-2.5 sticky top-0 z-40 flex items-center space-x-3">
+      <button onclick="goHome()" class="text-gray-800 text-lg"><i class="fa-solid fa-arrow-left"></i></button>
+      <div class="flex-1 bg-white rounded-xl border-2 border-[#2874f0]/60 flex items-center px-3 py-1.5">
+        <i class="fa-solid fa-magnifying-glass text-[#2874f0] mr-2 text-sm"></i>
+        <input type="text" oninput="pdpSearch(this.value)" placeholder="Search for products" class="w-full outline-none text-xs text-gray-700">
+      </div>
+      <button onclick="openCartView()" class="relative text-gray-800">
+        <i class="fa-solid fa-cart-shopping text-lg"></i>
+        <span id="pdpCartBadge" class="hidden absolute -top-1.5 -right-2 bg-red-500 text-white text-[9px] px-1.5 rounded-full">0</span>
+      </button>
+    </div>
+    <div id="pdpTopAd" class="mx-3 my-2 bg-gray-100 rounded-lg p-2 flex items-center justify-between border border-gray-200"></div>
+    <div id="pdpContent" class="pb-24"></div>
+    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-200 p-2.5 grid grid-cols-2 gap-2.5 z-40 shadow-lg">
+      <button onclick="pdpAddToCart()" class="bg-white border border-gray-300 text-gray-900 font-bold py-3 rounded-xl text-sm shadow-sm">Add to cart</button>
+      <button onclick="pdpBuyNow()" class="bg-[#ffc200] text-gray-900 font-extrabold py-2 px-2 rounded-xl text-sm shadow-sm flex flex-col items-center justify-center leading-tight">
+        <span>Buy now</span>
+        <span id="pdpBuyBtnPrice" class="text-xs font-bold">at ₹0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== CART VIEW ========== -->
+  <div id="view-cart" class="hidden bg-white min-h-screen pb-36">
+    <div class="px-3 pt-3 pb-2 bg-white sticky top-0 z-40 border-b border-gray-100">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button class="bg-[#2463eb] text-white font-extrabold text-sm py-2.5 rounded-xl shadow-sm">Flipkart (<span id="cartTabCount">0</span>)</button>
+        <button onclick="showInfoModal('Minutes','Minutes delivery coming soon in your area!')" class="bg-white border border-gray-300 text-gray-800 font-bold text-sm py-2.5 rounded-xl">Minutes</button>
+      </div>
+    </div>
+    <div onclick="openAddressModal()" class="mx-3 my-2.5 bg-gray-100 rounded-xl px-3 py-2.5 flex items-center justify-between cursor-pointer">
+      <div class="flex items-center space-x-1.5 min-w-0">
+        <i class="fa-solid fa-house text-gray-800 text-xs"></i>
+        <span id="cartAddressStrip" class="text-xs text-gray-700 truncate">Select delivery address</span>
+      </div>
+      <i class="fa-solid fa-chevron-right text-xs text-gray-500"></i>
+    </div>
+    <div id="cartItemsContainer" class="px-3 space-y-4"></div>
+    <div id="cartBottomBar" class="fixed bottom-20 left-3 right-3 max-w-[calc(28rem-1.5rem)] mx-auto bg-white rounded-2xl shadow-2xl border border-gray-200 p-3 z-40"></div>
+  </div>
+
+  <!-- ========== CHECKOUT VIEW ========== -->
+  <div id="view-checkout" class="hidden bg-white min-h-screen">
+    <div class="px-4 py-3 border-b flex items-center space-x-3 sticky top-0 bg-white z-40">
+      <button onclick="handleCheckoutBack()" class="text-gray-800 text-lg"><i class="fa-solid fa-arrow-left"></i></button>
+      <div>
+        <p id="checkoutStepLabel" class="text-[10px] text-gray-500">Step 2 of 3</p>
+        <h2 id="checkoutTitle" class="font-extrabold text-base text-gray-900">Confirm details</h2>
+      </div>
+    </div>
+    <div id="checkoutBody" class="p-4 pb-28"></div>
+    <div id="checkoutBottomBar" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t p-3 flex items-center justify-between shadow-lg z-40"></div>
+  </div>
+
+  <!-- ========== BOTTOM NAV (ONLY 3) ========== -->
+  <div id="bottomNav" class="fixed bottom-3 left-3 right-3 max-w-[calc(28rem-1.5rem)] mx-auto bottom-pill-nav rounded-full px-2 py-1.5 flex justify-around items-center z-50 border border-gray-200">
+    <button onclick="goHome()" id="nav-home" class="flex flex-col items-center px-5 py-1 rounded-full text-gray-700">
+      <i class="fa-solid fa-house text-base"></i><span class="text-[10px] font-medium mt-0.5">Home</span>
+    </button>
+    <button onclick="openAccount()" id="nav-account" class="flex flex-col items-center px-5 py-1 rounded-full text-gray-700">
+      <i class="fa-regular fa-user text-base"></i><span class="text-[10px] font-medium mt-0.5">Account</span>
+    </button>
+    <button onclick="openCartView()" id="nav-cart" class="relative flex flex-col items-center px-5 py-1 rounded-full text-gray-700">
+      <i class="fa-solid fa-cart-shopping text-base"></i><span class="text-[10px] font-medium mt-0.5">Cart</span>
+      <span id="cartBadge" class="hidden absolute top-0 right-1 bg-red-500 text-white text-[9px] font-bold px-1.5 rounded-full">0</span>
+    </button>
+  </div>
+
+  <!-- ========== ADDRESS MODAL ========== -->
+  <div id="addressSheet" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-2xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-lg font-extrabold text-gray-900">Deliver To</h3>
+        <button onclick="closeAddressModal()" class="text-gray-500 text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="bg-amber-50 border border-amber-100 text-amber-800 text-xs p-2.5 rounded-xl mb-4 flex items-start space-x-2">
+        <i class="fa-solid fa-circle-info mt-0.5"></i>
+        <span>Ensure your address details are accurate for a smooth delivery experience</span>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-blue-600 mb-1">Flat/House/building name *</label>
+          <input type="text" id="addrFlat" placeholder="Flat / House / Building" class="w-full border border-blue-400 rounded-xl px-3 py-2.5 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">Area / Sector / Locality / City / Pincode *</label>
+          <input type="text" id="addrArea" placeholder="Area, City, Pincode" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">Enter your full name *</label>
+          <input type="text" id="addrName" placeholder="Your Full Name" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">10-digit mobile number *</label>
+          <input type="tel" id="addrPhone" placeholder="10-digit mobile number" maxlength="10" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 outline-none">
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 mb-1.5">Type of address</p>
+          <div class="flex space-x-2">
+            <button onclick="selectAddrType('Home')" id="btnAddrHome" class="border-2 border-blue-600 text-blue-600 font-bold px-4 py-1.5 rounded-xl text-xs flex items-center space-x-1"><i class="fa-solid fa-house"></i><span>Home</span></button>
+            <button onclick="selectAddrType('Work')" id="btnAddrWork" class="border border-gray-300 text-gray-700 font-bold px-4 py-1.5 rounded-xl text-xs flex items-center space-x-1"><i class="fa-solid fa-building"></i><span>Work</span></button>
+          </div>
+        </div>
+        <button onclick="saveAddress()" class="w-full bg-[#2463eb] text-white font-extrabold py-3.5 rounded-xl mt-3 shadow-md">Save address</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GENERIC MODAL ========== -->
+  <div id="customModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-gray-900 rounded-2xl p-5 w-full max-w-xs text-center shadow-2xl">
+      <div id="modalIcon" class="w-14 h-14 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-2xl mx-auto mb-3"><i class="fa-solid fa-plane-slash"></i></div>
+      <h3 id="modalTitle" class="text-base font-extrabold mb-1">Title</h3>
+      <div id="modalDesc" class="text-xs text-gray-500 mb-4">Desc</div>
+      <button onclick="closeModal()" class="w-full bg-[#2874f0] text-white font-bold py-2.5 rounded-xl text-sm">OK, Got it</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
